@@ -1,0 +1,39 @@
+---
+const { current } = Astro.props;
+---
+
+<header>
+  <nav>
+    <ul>
+      <li>
+        <a href="/" class={current === "home" ? "active" : ""}>Home</a>
+      </li>
+      <li>
+        <a href="/projects" class={current === "projects" ? "active" : ""}>
+          Play
+        </a>
+      </li>
+      <li>
+        <a href="/contact" class={current === "contact" ? "active" : ""}>
+          Contact
+        </a>
+      </li>
+      <li>
+        <a
+          href="/form-with-js"
+          class={current === "with-js" ? "active" : ""}
+        >
+          With JS
+        </a>
+      </li>
+      <li>
+        <a
+          href="/form-no-js"
+          class={current === "no-js" ? "active" : ""}
+        >
+          No JS
+        </a>
+      </li>
+    </ul>
+  </nav>
+</header>

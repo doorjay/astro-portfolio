@@ -1,16 +1,87 @@
 ---
-
+import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout title="Portfolio | Dorjé Pradhan" current="home">
+  <section id="intro">
+    <h1>Hi. I'm Dorjé.</h1>
+    <figure>
+      <picture>
+        <source
+          srcset="/images/Profile-small.jpg 480w,
+                  /images/Profile-medium.jpg 800w,
+                  /images/Profile.jpg 1440w"
+          sizes="(min-width: 700px) 90vw, 200px"
+          type="image/jpg"
+        />
+        <img
+          src="/images/Profile.jpg"
+          alt="Portrait of Dorjé Pradhan"
+          loading="lazy"
+          decoding="async"
+        />
+      </picture>
+      <figcaption>
+        Hi there, I'm Dorjé Pradhan! Welcome to my website.
+        <br /><br />
+        I want to build clean, creative, and efficient websites.
+        I care about how things look <em>and</em> how they work.
+      </figcaption>
+    </figure>
+  </section>
+
+  <hr />
+
+  <!-- Resume Section -->
+  <section id="resume">
+    <h2>Resumé</h2>
+
+    <article>
+      <h3>Experience</h3>
+      <ul>
+        <li>
+          <strong>Student, UCSD</strong> –
+          Learning and building projects in CSE.
+        </li>
+        <li>
+          <strong>Personal Projects</strong> –
+          Various web experiments and portfolio pieces.
+        </li>
+      </ul>
+    </article>
+
+    <article>
+      <h3>Education</h3>
+      <ul>
+        <li>UC San Diego – Computer Science major</li>
+      </ul>
+    </article>
+
+    <article>
+      <h3>Skills</h3>
+      <ul>
+        <li>HTML / CSS / JavaScript / C / C++ / Python / Java</li>
+        <li>Responsive Design</li>
+        <li>Git &amp; GitHub</li>
+      </ul>
+    </article>
+  </section>
+
+  <!-- Optional: keep your greeting template + custom element log -->
+  <template id="greeting-template">
+    <p>Hello, and welcome to my portfolio!</p>
+  </template>
+
+  <script>
+    // This is my Hello World custom element (I promise I'm not cheating by using JS)
+    class HelloWorld extends HTMLElement {
+      constructor() {
+        super();
+        console.log("Hello world!");
+      }
+    }
+    customElements.define("hello-world", HelloWorld);
+  </script>
+
+  <hello-world></hello-world>
+</BaseLayout>

@@ -1,0 +1,45 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="Form (With JS)" current="with-js">
+  <section id="intro">
+    <h1>Contact (With JS)</h1>
+    <p>
+      <em>
+        This version of the form uses client-side validation and feedback.
+      </em>
+    </p>
+  </section>
+
+  <fieldset>
+    <legend>Contact Me</legend>
+    <form
+      id="contact-form"
+      method="post"
+      action="https://httpbin.org/post"
+      novalidate
+    >
+      <label for="name">Name:</label><br />
+      <input type="text" id="name" name="name" required /><br />
+
+      <label for="email">Email:</label><br />
+      <input type="email" id="email" name="email" required /><br />
+
+      <label for="message">Message:</label><br />
+      <textarea
+        id="message"
+        name="message"
+        minlength="10"
+        maxlength="200"
+        required
+      ></textarea><br />
+
+      <button type="submit">Send</button>
+
+      <output id="error-output"></output>
+      <output id="info-output"></output>
+      <input type="hidden" name="form-errors" id="form-errors-field" />
+    </form>
+  </fieldset>
+</BaseLayout>

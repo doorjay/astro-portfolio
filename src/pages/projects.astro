@@ -1,0 +1,82 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="Projects | Dorjé Pradhan" current="projects">
+  <section id="intro">
+    <h1>Play.</h1>
+    <p>
+      <i>
+        A small collection of projects I've worked on for fun or for school.
+      </i>
+    </p>
+    <noscript>
+      <p>
+        <strong>Note:</strong>
+        Some interactive elements may not display without JavaScript enabled.
+      </p>
+    </noscript>
+  </section>
+
+  <section id="project-list">
+    <h1>Projects</h1>
+
+    <article>
+      <picture>
+        <source
+          srcset="
+            /images/project1-small.jpg 480w,
+            /images/project1.jpg 800w"
+          sizes="(min-width: 700px) 90vw, 200px"
+          type="image/jpeg"
+        />
+        <img
+          src="/images/project1-small.jpg"
+          alt="A photo of project 1"
+          loading="lazy"
+          decoding="async"
+        />
+      </picture>
+      <h2>Example Project 1</h2>
+      <p>
+        An example description of my first project that will go here.
+      </p>
+      <ul>
+        <li>Tag 1</li>
+        <li>Tag 2</li>
+        <li>Tag 3</li>
+      </ul>
+    </article>
+
+    <hr />
+
+    <article>
+      <picture>
+        <source
+          srcset="
+            /images/project2-small.jpg 480w,
+            /images/project2.jpg 800w"
+          sizes="(min-width: 700px) 90vw, 200px"
+          type="image/jpeg"
+        />
+        <img
+          src="/images/project2-small.jpg"
+          alt="A photo of project 2"
+          loading="lazy"
+          decoding="async"
+        />
+      </picture>
+      <h2>Example Project 2</h2>
+      <p>
+        An example description of my second project that will go here.
+      </p>
+      <ul>
+        <li>Tag 1</li>
+        <li>Tag 2</li>
+        <li>Tag 3</li>
+      </ul>
+    </article>
+
+    <hr />
+  </section>
+</BaseLayout>
